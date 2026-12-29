@@ -25,11 +25,11 @@ img{display:block;width:100%;aspect-ratio:1;object-fit:contain;margin-bottom:8px
 <a id="watch" aria-disabled="true">Watch the race</a>
 </main>
 <script>
-// Put the link to your race here
+
 const RACE_URL = 'https://example.com/your-race';
-// Put the link to your results file here
-const RESULTS_URL = 'https://github.com/gamesbysutherland/trakenspiel/blob/30d8c573a1222319655f589ea4be261215c89941/current_results/latest.json';
-// Your list of names and Squarespace image links ('/s/racers.json' if uploaded to Squarespace)
+
+const RESULTS_URL = 'results.json';
+
 const IMAGES_URL = 'racers.json';
 
 const watch = document.getElementById('watch');
@@ -42,6 +42,12 @@ function addRacer(racer) {
   img.alt = '';
   if (racer.image) b.append(img);
   b.append(racer.name);
+  if (racer.ability) {
+    const ability = document.createElement('small');
+    ability.textContent = racer.ability;
+    ability.style.cssText = 'display:block;font-weight:400;margin-top:4px';
+    b.append(ability);
+  }
   b.setAttribute('aria-pressed', 'false');
   b.onclick = () => {
     picks.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -57,7 +63,7 @@ const load = url => fetch(url, { cache: 'no-store' })
 Promise.all([load(RESULTS_URL), load(IMAGES_URL)])
   .then(([today, info]) => today.racers.forEach(name => {
     const match = info.racers.find(r => r.name === name);
-    addRacer({ name, image: match ? match.image : '' });
+    addRacer({ name, image: match ? match.image : '', ability: match ? match.ability : '' });
   }))
   .catch(error => {
     console.error(error);
