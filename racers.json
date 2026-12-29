@@ -1,0 +1,70 @@
+{
+  "racers": [
+    {
+      "name": "Bartholomew",
+      "ability": "For the first half of the race moves 1 less. For the last half of the race moves 3 more.",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/812ea161-a1df-4af3-ab6b-7ef227b79d1c/bartholomew.webp?content-type=image%2Fwebp"
+    },
+    {
+      "name": "Exofox",
+      "ability": "When another racer’s ability modifies their dice roll move forward one.",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/acd017b7-b38b-4916-aba5-cde43930b7f0/exofox.webp?content-type=image%2Fwebp"
+    },
+    {
+      "name": "Farley",
+      "ability": "On their turn, when they land on a space with another player move forward 1.",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/4488f5e8-087d-4f5e-ad36-965f76f45212/farley.webp?content-type=image%2Fwebp"
+    },
+    {
+      "name": "Good Goblin",
+      "ability": "If on their turn after moving, they land on a space with no other players move forward 1.",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/63a0c61b-5758-4eaf-b9be-d8d99a9c1a28/good+goblin.webp?content-type=image%2Fwebp"
+    },
+    {
+      "name": "Harik Thompson",
+      "ability": "If Harvik’s last roll plus this turns roll equal 7 Harvik moves 2 extra spaces forward",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/3e0598a2-a7e9-4020-934b-9001c9368aa3/harvik+thompson.webp?content-type=image%2Fwebp"
+    },
+    {
+      "name": "Malicious",
+      "ability": "If Malicious rolls a 1 all other players move forward 1. If Malicious rolls a 6 all other players move back 1.",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/3ada0b90-a904-4daa-84a2-4962ca1b9373/malicious.webp?content-type=image%2Fwebp"
+    },
+    {
+      "name": "Captain Nook",
+      "ability": "If Captain Nook rolls the same number as their last roll they move forward 6.",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/22cbf266-4ad4-4a1f-8841-f4aca383880d/nook.webp?content-type=image%2Fwebp"
+    },
+    {
+      "name": "Norm",
+      "ability": "Norm tries hard.",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/30bf449d-e85e-4d8e-b233-32287d0c2253/norm.webp?content-type=image%2Fwebp"
+    },
+    {
+      "name": "Science Chicken",
+      "ability": "If they roll an odd number they move forward 1 extra space.",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/1f7bd7ec-f4c1-4a3a-9ee0-b71c11cd1b45/science+chicken.webp?content-type=image%2Fwebp"
+    },
+    {
+      "name": "Thelma",
+      "ability": "If Thelma rolls less than their previous roll Thelma moves 1 extra space",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/c1e84f2c-702e-477a-8e8e-72e8ccd2652b/thelma.webp?content-type=image%2Fwebp"
+    },
+    {
+      "name": "Velocimax",
+      "ability": "When another player rolls a six. Velocimax uses teamwork on their turn. It can go well or poorly and as such dice their roll is modified by -2 to +3.",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/6e061de2-7812-49b9-afe1-d5daa97d4ae0/velocimax.webp?content-type=image%2Fwebp"
+    },
+    {
+      "name": "Weird Pumpkin",
+      "ability": "If Weird Pumpkin will land on an even space on its turn move forward 1.",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/8db7f7fb-2ac7-4df3-ade7-75a013c88812/weird+pumpkin.webp?content-type=image%2Fwebp"
+    },
+    {
+      "name": "Werewolf the Vampire",
+      "ability": "On a 1 transform into a bat and move to the first place position than moves 1 On a six transform into a wolf and move to the last place then move 6.",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/5d0e52e8-abca-4ff3-ba7b-676044983981/werewolf+the+vampire.webp?content-type=image%2Fwebp"
+    }
+
+  ]
+}
