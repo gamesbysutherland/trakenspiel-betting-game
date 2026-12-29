@@ -65,6 +65,20 @@
       "ability": "On a 1 transform into a bat and move to the first place position than moves 1 On a six transform into a wolf and move to the last place then move 6.",
       "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/5d0e52e8-abca-4ff3-ba7b-676044983981/werewolf+the+vampire.webp?content-type=image%2Fwebp"
     }
-
+    {
+      "name": "Mon Nasty",
+      "ability": "If Mon Nasty rolls a 2 they roll a 5 instead.",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/2a156cc8-d088-4a23-b1aa-6421c1a9fd24/mon+nasty.webp?content-type=image%2Fwebp"
+    },
+        {
+      "name": "Lady Green",
+      "ability": "If Lady Green's roll lands them on an even space they might grow by 3 extra spaces",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/685475cd-1e27-441b-beb7-7fbb6d4a79be/lady+green.webp?content-type=image%2Fwebp"
+    },
+        {
+      "name": "The Beard",
+      "ability": "The Beard moves extra spaces for its beard length. On a one the beard grows, on a six the beard is trimmed. After a trimming they move -2 until they grow again.",
+      "image": "https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/a4cc1dfe-4edd-4ce9-b457-7d6283d4305d/the+beard.webp?content-type=image%2Fwebp"
+    },
   ]
 }
