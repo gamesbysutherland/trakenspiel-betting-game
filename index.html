@@ -27,6 +27,10 @@ img{display:block;width:100%;aspect-ratio:1;object-fit:contain;margin-bottom:8px
 <script>
 // Put the link to your race here
 const RACE_URL = 'https://example.com/your-race';
+// Put the link to your results file here
+const RESULTS_URL = 'https://github.com/gamesbysutherland/trakenspiel/blob/30d8c573a1222319655f589ea4be261215c89941/current_results/latest.json';
+// Your list of names and Squarespace image links ('/s/racers.json' if uploaded to Squarespace)
+const IMAGES_URL = 'racers.json';
 
 const watch = document.getElementById('watch');
 const picks = document.getElementById('picks');
@@ -36,7 +40,8 @@ function addRacer(racer) {
   const img = document.createElement('img');
   img.src = racer.image;
   img.alt = '';
-  b.append(img, racer.name);
+  if (racer.image) b.append(img);
+  b.append(racer.name);
   b.setAttribute('aria-pressed', 'false');
   b.onclick = () => {
     picks.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -46,10 +51,18 @@ function addRacer(racer) {
   picks.append(b);
 }
 
-fetch('racers.json', { cache: 'no-store' })
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(data => data.racers.forEach(addRacer))
-  .catch(() => picks.textContent = 'Couldn\u2019t load the racers. Check racers.json and reload.');
+const load = url => fetch(url, { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); });
+
+Promise.all([load(RESULTS_URL), load(IMAGES_URL)])
+  .then(([today, info]) => today.racers.forEach(name => {
+    const match = info.racers.find(r => r.name === name);
+    addRacer({ name, image: match ? match.image : '' });
+  }))
+  .catch(error => {
+    console.error(error);
+    picks.textContent = 'Couldn\u2019t load today\u2019s racers. Try reloading.';
+  });
 </script>
 </body>
 </html>
