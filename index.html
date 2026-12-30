@@ -36,6 +36,10 @@
   }
   #race { visibility: hidden; }
   #race.show { visibility: visible; }
+  html.embedded, html.embedded body { height: auto; }
+  html.embedded body { padding: 12px; font-size: 16px; }
+  html.embedded body main { height: auto; }
+  html.embedded .grid { flex: none; grid-auto-rows: 240px; }
 </style>
 </head>
 <body class="racing">
@@ -206,6 +210,13 @@ Promise.all([load(RESULTS_URL), load(IMAGES_URL)])
     $('status').textContent = 'Couldn’t load today’s racers. Try reloading.';
   });
   $('race').src = RACE_URL;
+
+  if (window.parent !== window) {
+    document.documentElement.classList.add('embedded');
+    new ResizeObserver(() => {
+      parent.postMessage({ raceHeight: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
+    }).observe(document.body);
+  }
 </script>
 </body>
 </html>
