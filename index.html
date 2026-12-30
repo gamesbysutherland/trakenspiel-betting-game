@@ -3,79 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Today's Racers - Pick Your Champion</title>
+<title>Daily race</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body { margin: 0; height: 100%; background: #000; color: #fff; }
-  body { height: 100vh; height: 100dvh; padding: 1.5vmin;
-         font: clamp(9px, 2vmin, 20px)/1.25 system-ui, sans-serif; }
-  main { display: flex; flex-direction: column; height: 100%; }
-  h1 { text-align: center; margin: 0; }
-  #picks { flex: 1; min-height: 0; display: grid; gap: 1vmin; margin: 1vmin 0;
-           grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
-  @media (orientation: portrait) { #picks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  button, #watch { font: inherit; font-weight: 700; border-radius: 10px; padding: 1vmin; }
-  button { display: flex; flex-direction: column; align-items: center; justify-content: center;
-           min-height: 0; overflow: hidden; cursor: pointer;
-           background: #1c1c1c; color: #fff; border: 3px solid transparent; }
-  button[aria-pressed=true] { border-color: #ffd23f; }
+  body { height: 100vh; height: 100dvh; padding: 1.5vmin; font: clamp(9px, 2vmin, 20px)/1.25 system-ui, sans-serif; }
+  main { display: flex; flex-direction: column; height: 100%; gap: 1vmin; }
+  h1, p { text-align: center; margin: 0; }
+  h2, p { text-align: center; margin: 0; }
+  .grid { flex: 1; min-height: 0; display: grid; gap: 1vmin; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+  @media (orientation: portrait) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  button, .action { font: inherit; font-weight: 700; border-radius: 10px; padding: 1vmin; cursor: pointer; border: 3px solid transparent; }
+  .grid button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; overflow: hidden; background: #1c1c1c; color: #fff; }
+  .grid button[aria-pressed=true] { border-color: #ffd23f; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button[aria-pressed=true]:disabled { opacity: 1; }
   img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
-  #watch { display: block; text-align: center; text-decoration: none; background: #ffd23f; color: #000; }
-  #watch:not([href]) { opacity: .5; cursor: not-allowed; }
+  small { display: block; font-weight: 400; }
+  .row { display: flex; gap: 1vmin; }
+  .action { flex: 1; text-align: center; text-decoration: none; background: #ffd23f; color: #000; }
 </style>
 </head>
 <body>
 <main>
-<h1>Today's Racers</h1>
-<h2>Pick Your Champion</h2>
-<div id="picks"></div>
-<a id="watch" aria-disabled="true">Watch the race</a>
+  <h1>Welcome to Trakenspiel</h1>
+  <h2>Pick Your Racer for Today</h2>
+  <p id="status">Loading…</p>
+  <div id="picks" class="grid"></div>
+  <div id="shop" class="grid" hidden></div>
+  <p id="amountRow" hidden><label>Coins to spend <input id="amount" type="number" min="1" step="1" value="10"></label></p>
+  <div id="choices" class="row" hidden>
+    <a id="watch" class="action">Watch the race</a>
+    <button id="spend" class="action">Spend winnings</button>
+  </div>
 </main>
 <script>
 
 const RACE_URL = 'https://gamesbysutherland.github.io/trakenspiel-website-version/';
-
-const RESULTS_URL = 'results.json';
-
+const RESULTS_URL = 'https://raw.githubusercontent.com/gamesbysutherland/trakenspiel-betting-game/main/latest.json';
 const IMAGES_URL = 'racers.json';
 
-const watch = document.getElementById('watch');
-const picks = document.getElementById('picks');
+const LOG_URL = 'https://script.google.com/macros/s/AKfycbz84ZTPNNfphpoTCHyuHoJnGjIkxFzbX3RQLKpZZNcH-fWgeIsmXfCKVg4LBUI_BtO1Hg/exec';
 
-function addRacer(racer) {
-  const b = document.createElement('button');
-  const img = document.createElement('img');
-  img.src = racer.image;
-  img.alt = '';
-  if (racer.image) b.append(img);
-  b.append(racer.name);
-  if (racer.ability) {
-    const ability = document.createElement('small');
-    ability.textContent = racer.ability;
-    ability.style.cssText = 'display:block;font-weight:400;margin-top:4px';
-    b.append(ability);
-  }
-  b.setAttribute('aria-pressed', 'false');
-  b.onclick = () => {
-    picks.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    watch.href = RACE_URL;
-    watch.removeAttribute('aria-disabled');
-  };
-  picks.append(b);
+
+const PAYOUTS = [100, 60, 40, 30, 20, 10];
+const OUTCOMES = [
+  { name: 'Outcome 1', image: 'https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/fa8a77cd-df98-4c5e-a336-da14daa4e5eb/field.webp?content-type=image%2Fwebp', text: 'To the Field' },
+  { name: 'Outcome 2', image: 'https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/67f81c45-39eb-473b-a62b-4747ce8854e8/speed.webp?content-type=image%2Fwebp', text: 'To the Speed' },
+  { name: 'Outcome 3', image: 'https://images.squarespace-cdn.com/content/620ec5e8737fb26f9772ec13/6f3a185f-da1a-4fa3-8a64-8635eeab6f42/null.webp?content-type=image%2Fwebp', text: '' }
+];
+
+const $ = id => document.getElementById(id);
+let save = { coins: 0, day: '', pick: '', owed: 0, log: {} };
+let week = '';
+try { save = { ...save, ...JSON.parse(localStorage.getItem('dailyRace')) }; } catch (e) {}
+const store = () => { try { localStorage.setItem('dailyRace', JSON.stringify(save)); } catch (e) {} };
+
+function element(tag, text) {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  return e;
 }
+
+function showChoices() {
+  $('picks').querySelectorAll('button').forEach(b => {
+    b.disabled = true;
+    b.setAttribute('aria-pressed', b.dataset.name === save.pick);
+  });
+  $('status').textContent = 'You picked ' + save.pick + '.';
+  $('watch').href = RACE_URL;
+  $('watch').target = '_top';
+  $('choices').hidden = false;
+}
+
+// Monday of the race day's week
+function weekOf(day) {
+  const d = new Date(day + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7);
+  return d.toISOString().slice(0, 10);
+}
+
+async function drawShop(message = '') {
+  $('status').textContent = message + 'You have ' + save.coins + ' coins.';
+  let totals = save.log[week] || {};
+  if (LOG_URL) {
+    try { totals = await load(LOG_URL + '?week=' + week); }
+    catch (e) { $('status').textContent += ' Weekly totals are unavailable.'; totals = {}; }
+  }
+  $('shop').replaceChildren(...OUTCOMES.map(({ name, image, text }) => {
+    const b = element('button', '');
+    const img = element('img', '');
+    img.src = image;
+    img.alt = name;
+    // show the name if the picture is missing
+    img.onerror = () => img.replaceWith(name);
+    b.append(img);
+    if (text) b.append(element('span', text));
+    b.append(element('small', 'This week: ' + (totals[name] || 0) + ' coins'));
+    b.disabled = save.coins < 1;
+    b.onclick = () => spendOn(name, b);
+    return b;
+  }));
+}
+
+async function spendOn(name, button) {
+  const amount = Number($('amount').value);
+  if (!Number.isInteger(amount) || amount < 1 || amount > save.coins) {
+    $('status').textContent = 'Enter a whole number from 1 to ' + save.coins + '.';
+    return;
+  }
+  $('shop').querySelectorAll('button').forEach(b => b.disabled = true);
+  try {
+    if (LOG_URL) {
+      const r = await fetch(LOG_URL, { method: 'POST', body: JSON.stringify({ week, choice: name, amount }) });
+      if (!(await r.json()).ok) throw new Error('not logged');
+    } else {
+      save.log[week] ??= {};
+      save.log[week][name] = (save.log[week][name] || 0) + amount;
+    }
+    save.coins -= amount;
+    store();
+    drawShop('Spent ' + amount + ' on ' + name + '. ');
+  } catch (e) {
+    drawShop('That didn’t go through. ');
+  }
+}
+
+$('watch').addEventListener('click', () => {
+  save.coins += save.owed;
+  save.owed = 0;
+  store();
+});
+
+$('spend').onclick = () => {
+  const open = $('shop').hidden;
+  $('shop').hidden = !open;
+  $('picks').hidden = open;
+  $('amountRow').hidden = !open;
+  $('spend').textContent = open ? 'Back to racers' : 'Spend winnings';
+  if (open) drawShop(); else showChoices();
+};
 
 const load = url => fetch(url, { cache: 'no-store' })
   .then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); });
 
 Promise.all([load(RESULTS_URL), load(IMAGES_URL)])
-  .then(([today, info]) => today.racers.forEach(name => {
-    const match = info.racers.find(r => r.name === name);
-    addRacer({ name, image: match ? match.image : '', ability: match ? match.ability : '' });
-  }))
+  .then(([today, info]) => {
+    const day = today['race day'];
+    week = weekOf(day);
+    today.racers.forEach(name => {
+      const racer = info.racers.find(r => r.name === name) || {};
+      const b = element('button', '');
+      b.dataset.name = name;
+      b.setAttribute('aria-pressed', 'false');
+      if (racer.image) {
+        const img = element('img', '');
+        img.src = racer.image;
+        img.alt = '';
+        b.append(img);
+      }
+      b.append(name);
+      if (racer.ability) b.append(element('small', racer.ability));
+      b.onclick = () => {
+        // one pick and one payout per race day
+        save.day = day;
+        save.pick = name;
+        save.owed += PAYOUTS[today.results.indexOf(name)] || 0;
+        store();
+        showChoices();
+      };
+      $('picks').append(b);
+    });
+    if (save.day === day) showChoices();
+    else $('status').textContent = 'Pick your racer. Your choice locks in.';
+  })
   .catch(error => {
     console.error(error);
-    picks.textContent = 'Couldn\u2019t load today\u2019s racers. Try reloading.';
+    $('status').textContent = 'Couldn’t load today’s racers. Try reloading.';
   });
 </script>
 </body>
