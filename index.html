@@ -26,7 +26,14 @@
   #shop button { background: transparent; }
   body.racing main { height: 45%; }
   #race { display: block; width: 100%; height: 55%; border: 0; }
-  #race { width: min(100%, 960px); margin: 0 auto; }
+  html, body.racing { height: auto; }
+  body.racing main { height: 100vh; height: 100dvh; }
+  #race {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 650;
+  margin: 0 auto;
+}
 </style>
 </head>
 <body>
