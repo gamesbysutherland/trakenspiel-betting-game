@@ -85,7 +85,7 @@ function element(tag, text) {
 function updateBetButton() {
   const watched = save.watched === save.day;
   $('spend').disabled = !watched;
-  $('spend').textContent = watched ? 'Place bet' : 'Betting available after race';
+  $('spend').textContent = watched ? 'Offer Your Winnings' : '<- Offer Your Winnings After the Race';
 }
 function showChoices() {
   $('picks').querySelectorAll('button').forEach(b => {
