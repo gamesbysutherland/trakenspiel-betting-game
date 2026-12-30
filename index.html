@@ -69,7 +69,11 @@ function element(tag, text) {
   e.textContent = text;
   return e;
 }
-
+function updateBetButton() {
+  const watched = save.watched === save.day;
+  $('spend').disabled = !watched;
+  $('spend').textContent = watched ? 'Place bet' : 'Betting available after race';
+}
 function showChoices() {
   $('picks').querySelectorAll('button').forEach(b => {
     b.disabled = true;
@@ -79,6 +83,7 @@ function showChoices() {
   $('watch').href = RACE_URL;
   $('watch').target = 'raceframe';
   $('choices').hidden = false;
+  updateBetButton();
 }
 
 // Monday of the race day's week
@@ -139,6 +144,8 @@ $('watch').addEventListener('click', () => {
   document.body.classList.add('racing');
   save.coins += save.owed;
   save.owed = 0;
+  save.watched = save.day;
+  updateBetButton();
   store();
 });
 
