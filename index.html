@@ -33,10 +33,12 @@
   height: auto;
   aspect-ratio: 720 / 650;
   margin: 0 auto;
-}
+  }
+  #race { visibility: hidden; }
+  #race.show { visibility: visible; }
 </style>
 </head>
-<body>
+<body class="racing">
 <main>
   <h1>Daily race</h1>
   <p id="status">Loading…</p>
@@ -48,7 +50,7 @@
     <button id="spend" class="action">Spend winnings</button>
   </div>
 </main>
-<iframe id="race" name="raceframe" title="Race" allow="autoplay; fullscreen" hidden></iframe>
+<iframe id="race" name="raceframe" title="Race" allow="autoplay; fullscreen"></iframe>
 <script>
 
 const RACE_URL = 'https://gamesbysutherland.github.io/trakenspiel-website-version/';
@@ -146,9 +148,10 @@ async function spendOn(name, button) {
   }
 }
 
-$('watch').addEventListener('click', () => {
-  $('race').hidden = false;
-  document.body.classList.add('racing');
+$('watch').addEventListener('click', event => {
+  event.preventDefault();
+  $('race').src = RACE_URL; // restart from the beginning
+  $('race').classList.add('show');
   save.coins += save.owed;
   save.owed = 0;
   save.watched = save.day;
@@ -202,6 +205,7 @@ Promise.all([load(RESULTS_URL), load(IMAGES_URL)])
     console.error(error);
     $('status').textContent = 'Couldn’t load today’s racers. Try reloading.';
   });
+  $('race').src = RACE_URL;
 </script>
 </body>
 </html>
