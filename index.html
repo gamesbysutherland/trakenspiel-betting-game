@@ -146,7 +146,7 @@ async function spendOn(name, button) {
     }
     save.coins -= amount;
     store();
-    drawShop('Spent ' + amount + ' on ' + name + '. ');
+    drawShop('Spent ' + amount + ' on ' + text + '. ');
   } catch (e) {
     drawShop('That didn’t go through. ');
   }
